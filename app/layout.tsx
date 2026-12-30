@@ -4,11 +4,13 @@ import "./globals.css";
 import { AppShell } from "@/components/app-shell";
 import { Providers } from "@/components/providers";
 import { getCurrentUser, hasAgeConsent } from "@/lib/auth";
+import { siteUrl } from "@/lib/config";
 import { getSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl()),
   title: {
     default: "栖声 QISHENG · 把世界调成你喜欢的音量",
     template: "%s · 栖声 QISHENG",
