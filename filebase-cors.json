@@ -3,7 +3,7 @@
     {
       "AllowedMethods": ["PUT", "GET", "HEAD"],
       "AllowedOrigins": [
-        "https://YOUR-SERVICE.onrender.com",
+        "https://qisheng-audio-library.onrender.com",
         "http://localhost:3000"
       ],
       "AllowedHeaders": ["*"],

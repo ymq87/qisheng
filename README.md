@@ -4,6 +4,8 @@
 
 一个可直接部署的原创音声 / 声景作品收藏与播放网站。公开端支持发现、搜索、图鉴、作品详情、多音轨目录与沉浸式播放器；注册用户可收藏、续听与保存进度；**只有管理员可以创建、上传、编辑与发布作品**。
 
+> 当前线上地址：<https://qisheng-audio-library.onrender.com>（Render + Filebase `qisheng-media` + Turso `qisheng`，2026-12-30 已部署并完成真实上传 / 播放 / 清理验收）
+
 ![首页预览](docs/screenshots/home.jpg)
 
 <p align="center"><sub>首页：原创视觉、编辑精选、新近上架与心情标签</sub></p>
@@ -177,36 +179,33 @@ git push -u origin main
 1. 登录 <https://console.filebase.com>，进入 **Buckets → Create Bucket**。
 2. 填一个名字，例如 `qisheng-media-你的名字`。**保持 Private（私有）**，不要开 Public。选择 S3 兼容存储桶；不要选 IPFS 桶。免费层只能有 1 个 Bucket。
 3. 进入 **Access Keys**（或 API Keys）创建一个 Access Key，复制 **Access Key ID** 和 **Secret Access Key**。Secret 通常只显示一次，先存到密码管理器。
-4. 在项目根目录打开 [filebase-cors.json](filebase-cors.json)，把 `https://YOUR-SERVICE.onrender.com` 替换成你的 Render 实际地址。因为上传是浏览器直传，Filebase 必须允许来自你站点的跨域 `PUT`：
+4. 配置 CORS。因为上传是浏览器直传，Filebase 必须允许来自你站点的跨域 `PUT`。当前线上 Bucket `qisheng-media` 已配置为下面这条规则（[filebase-cors.json](filebase-cors.json) 也已写入真实域名）：
    ```json
-   {
-     "CORSRules": [
-       {
-         "AllowedMethods": ["PUT", "GET", "HEAD"],
-         "AllowedOrigins": [
-           "https://YOUR-SERVICE.onrender.com",
-           "http://localhost:3000"
-         ],
-         "AllowedHeaders": ["*"],
-         "ExposeHeaders": ["ETag"],
-         "MaxAgeSeconds": 3000
-       }
-     ]
-   }
+   [
+     {
+       "AllowedOrigins": [
+         "https://qisheng-audio-library.onrender.com",
+         "http://localhost:3000"
+       ],
+       "AllowedMethods": ["PUT", "GET", "HEAD"],
+       "AllowedHeaders": ["*"],
+       "ExposeHeaders": ["ETag"],
+       "MaxAgeSeconds": 3000
+     }
+   ]
    ```
-   之后在 Render 创建完成、拿到最终域名后，再回来把文件里的占位符替换为真实地址并上传一次。
 5. 应用 CORS：
-   - **方式 A（推荐，Windows 无需 WSL）**：安装 [AWS CLI v2](https://aws.amazon.com/cli/)，在 PowerShell 执行 `aws configure`，依次填 `Access Key ID`、`Secret Access Key`、region `auto`、output `json`；然后在本项目根目录执行：
+   - **方式 A（本次实际使用，Windows 无需装任何工具）**：打开 Filebase 控制台 → **Buckets** → 点你的 Bucket（如 `qisheng-media`）→ 顶部 **CORS** 标签 → **Configuration** 下拉选 **Custom** → 在 **Rules** 框粘贴上面的**数组**（不要带 `"CORSRules"` 外壳）→ 点 **Save changes**。看到 `CORS saved` 即成功。如果以后换自定义域名，把新域名追加到 `AllowedOrigins`。
+   - **方式 B（命令行 / 自动化）**：安装 [AWS CLI v2](https://aws.amazon.com/cli/)，在 PowerShell 执行 `aws configure`，依次填 `Access Key ID`、`Secret Access Key`、region `auto`、output `json`；然后在本项目根目录执行（此方式读取的 [filebase-cors.json](filebase-cors.json) 带 `"CORSRules"` 外壳，不要和方式 A 的数组混用）：
      ```powershell
      aws --endpoint https://s3.filebase.io s3api put-bucket-cors `
        --bucket YOUR_BUCKET `
        --cors-configuration file://filebase-cors.json
      ```
      检查：
-     ```powershell
-     aws --endpoint https://s3.filebase.io s3api get-bucket-cors --bucket YOUR_BUCKET
-     ```
-   - **方式 B**：如果 Filebase 控制台的 Bucket 设置里有 CORS 编辑框，把上面的 JSON 粘贴进去保存即可。
+      ```powershell
+      aws --endpoint https://s3.filebase.io s3api get-bucket-cors --bucket YOUR_BUCKET
+      ```
 6. 记下 3 个值，稍后填到 Render：
    - `FILEBASE_BUCKET`：Bucket 名称
    - `FILEBASE_KEY`：Access Key ID
@@ -484,11 +483,15 @@ filebase-cors.json         Filebase CORS 模板（记得替换域名）
   3. 管理员登录、真实上传 PNG 封面与 MP3 音轨（本地存储驱动）、草稿、发布、公开页访问、撤回、删除，并检查用户列表与设置页；
 - 桌面（1440×1000）与手机（390×844）主要页面截图巡检：无横向溢出、无浏览器控制台错误。
 
-**未实际连接验证的部分**：
+**云端实际验收记录**：
 
-- 当前会话没有你的 Filebase 与 Turso 真实凭据，所以没有在真实云端 Bucket / 数据库上执行一次上传与播放；
-- Filebase 的 S3 签名、端点、请求头与 URL 参数已用虚拟凭据离线验证；真实环境的 CORS 是否生效取决于你是否把最终 Render 域名填对；
-- 部署后请按 5.6 清单在真实云端完整走一遍，如有报错先看 Render Logs 和本文第 8 节。
+- 本文最初交付时尚未连接真实云服务；后续已实际操作你的已登录浏览器完成云端验收：
+  - Render 上 Blueprint 构建成功，`/api/health` 返回 `database: turso-libsql`、`storage: s3`、`s3Configured: true`、`warnings: []`；
+  - 管理员 `admin@qisheng.site` 由 Turso 首次初始化创建，`BOOTSTRAP_ADMIN_PASSWORD` 已从 Render 环境变量删除并重新部署生效；
+  - 在线上后台上传了真实 PNG 封面与 MP3 音轨，Filebase 私有 Bucket 出现 `covers/` 与 `audio/` 共 2 个对象（423 KB）；
+  - 发布后公开详情页正常显示，点击播放后进度从 0 前进到 6 秒，确认浏览器成功从 Filebase 签名地址串流；
+  - 随后删除了临时测试作品，公开页返回 404，Filebase Bucket 恢复为 0 objects / 0 Bytes。
+- 记录的测试账号与上传文件已清理；其他行为（忘记密码、额度调参、后续更换域名）请按本文对应章节操作。
 
 ---
 
