@@ -1,0 +1,54 @@
+services:
+  - type: web
+    name: qisheng-audio-library
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    autoDeploy: true
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: APP_URL
+        sync: false
+      - key: STORAGE_DRIVER
+        value: s3
+      - key: FILEBASE_BUCKET
+        sync: false
+      - key: FILEBASE_KEY
+        sync: false
+      - key: FILEBASE_SECRET
+        sync: false
+      - key: FILEBASE_ENDPOINT
+        value: https://s3.filebase.io
+      - key: FILEBASE_REGION
+        value: auto
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
+      - key: BOOTSTRAP_ADMIN_EMAIL
+        sync: false
+      - key: BOOTSTRAP_ADMIN_PASSWORD
+        sync: false
+      - key: BOOTSTRAP_ADMIN_NAME
+        sync: false
+      - key: SEED_DEMO
+        value: "true"
+      - key: ALLOW_REGISTRATION
+        value: "true"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DEFAULT_DAILY_MINUTES
+        value: "90"
+      - key: DEFAULT_MAX_CONCURRENT_STREAMS
+        value: "2"
+      - key: DEFAULT_MONTHLY_TRAFFIC_GB
+        value: "7.5"
+      - key: MAX_STORAGE_GB
+        value: "4.5"
+      - key: MAX_AUDIO_MB
+        value: "100"

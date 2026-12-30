@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4DDC9"/><stop offset="1" stop-color="#A9BFAF"/></linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0.52" stop-color="#E4DDC9" stop-opacity="0"/><stop offset="1" stop-color="#E4DDC9" stop-opacity="0.94"/></linearGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" seed="7" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <radialGradient id="vig" cx="0.5" cy="0.42" r="0.8"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.25"/></radialGradient>
+    <linearGradient id="archSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FB3AE"/><stop offset="1" stop-color="#F2D7A2"/></linearGradient><clipPath id="archClip"><path d="M638 526 V260 A188 188 0 0 1 1014 260 V526Z"/></clipPath>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="1020" cy="142" r="64" fill="#F5E4C0" opacity=".8"/>
+      <g clip-path="url(#archClip)"><rect x="600" y="60" width="460" height="480" fill="url(#archSky)"/><circle cx="880" cy="274" r="104" fill="#F6E5BA"/><path d="M600 438 Q740 380 860 436 T1060 418 V540 H600Z" fill="#3D6A62"/><path d="M600 472 Q760 416 900 468 T1060 456 V540 H600Z" fill="#254C44"/></g>
+      <path d="M638 526 V260 A188 188 0 0 1 1014 260 V526" fill="none" stroke="#F4EAD3" stroke-width="15"/><path d="M826 74 V526" stroke="#F4EAD3" stroke-width="8"/><path d="M638 266 H1014" stroke="#F4EAD3" stroke-width="8"/>
+      <rect x="618" y="524" width="416" height="18" rx="4" fill="#173D35"/>
+      <path d="M120 470 H474 M120 494 H384" stroke="#295949" stroke-width="4" opacity=".85"/>
+      <path d="M764 578 Q846 536 926 580 Q1006 538 1094 578 L1064 628 Q996 602 934 638 Q860 598 798 628Z" fill="#F7F0DF"/><path d="M934 636 V572" stroke="#173D35" stroke-width="3" opacity=".45"/>
+  <rect width="1200" height="800" filter="url(#grain)" opacity="0.065" style="mix-blend-mode:soft-light"/>
+  
+  <rect width="1200" height="800" fill="url(#vig)"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="17" letter-spacing="5.5" fill="#183B32" opacity="0.82">
+    <text x="58" y="66">QISHENG ORIGINAL</text>
+    <text x="1142" y="66" text-anchor="end">VOL. 03 / 2026</text>
+  </g>
+  <line x1="58" y1="88" x2="1142" y2="88" stroke="#183B32" stroke-opacity="0.3"/>
+  <g fill="#183B32">
+    <text x="58" y="645" font-family="'Songti SC','Noto Serif SC','SimSun',serif" font-weight="700" font-size="88" letter-spacing="3">海边的旧书店</text>
+    <text x="60" y="696" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="21" letter-spacing="3.2" opacity="0.86">THE OLD BOOKSHOP BY THE SEA</text>
+    <line x1="60" y1="723" x2="1142" y2="723" stroke="#183B32" stroke-opacity="0.26"/>
+    <text x="60" y="758" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="17" letter-spacing="2" opacity="0.78">纸页电台 · 原创声景样带</text>
+    <text x="1142" y="758" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="3" opacity="0.74">QS-0003 / STEREO</text>
+  </g>
+  <circle cx="1092" cy="116" r="6" fill="#295949"/>
+</svg>

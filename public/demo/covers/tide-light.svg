@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#052A30"/><stop offset="1" stop-color="#0F5458"/></linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0.52" stop-color="#052A30" stop-opacity="0"/><stop offset="1" stop-color="#052A30" stop-opacity="0.94"/></linearGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" seed="7" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <radialGradient id="vig" cx="0.5" cy="0.42" r="0.8"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.25"/></radialGradient>
+    <linearGradient id="beam" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#FFE9B0" stop-opacity=".7"/><stop offset="1" stop-color="#FFE9B0" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="884" cy="254" r="174" fill="#F3DDB1"/><circle cx="840" cy="220" r="174" fill="none" stroke="#0F5458" stroke-opacity=".3" stroke-width="2"/>
+      <path d="M716 194 L1130 108 L1130 302 Z" fill="url(#beam)" opacity=".7"/>
+      <path d="M720 132 H786 L772 494 H736Z" fill="#F7EEDA"/><path d="M736 238 H778 L772 322 H742Z" fill="#C35B3F"/><path d="M742 394 H774 L772 450 H744Z" fill="#C35B3F"/>
+      <rect x="712" y="114" width="84" height="24" rx="9" fill="#F7EEDA"/><rect x="722" y="104" width="64" height="12" fill="#F7EEDA"/><circle cx="754" cy="126" r="13" fill="#FFD57F"/>
+      <path d="M0 454 C150 414 270 498 440 454 S730 410 900 452 S1070 492 1200 450" fill="none" stroke="#F2E3BC" stroke-opacity="0.36" stroke-width="3"/><path d="M0 494 C150 454 270 538 440 494 S730 450 900 492 S1070 532 1200 490" fill="none" stroke="#7FB0A4" stroke-opacity="0.315" stroke-width="4"/><path d="M0 534 C150 494 270 578 440 534 S730 490 900 532 S1070 572 1200 530" fill="none" stroke="#F2E3BC" stroke-opacity="0.27" stroke-width="5"/><path d="M0 574 C150 534 270 618 440 574 S730 530 900 572 S1070 612 1200 570" fill="none" stroke="#7FB0A4" stroke-opacity="0.22499999999999998" stroke-width="6"/><path d="M0 614 C150 574 270 658 440 614 S730 570 900 612 S1070 652 1200 610" fill="none" stroke="#F2E3BC" stroke-opacity="0.18" stroke-width="7"/>
+      <path d="M110 498 H490" stroke="#F1D9A9" stroke-width="3"/><circle cx="510" cy="498" r="5" fill="#F1D9A9"/>
+  <rect width="1200" height="800" filter="url(#grain)" opacity="0.065" style="mix-blend-mode:soft-light"/>
+  <rect width="1200" height="800" fill="url(#shade)"/>
+  <rect width="1200" height="800" fill="url(#vig)"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="17" letter-spacing="5.5" fill="#F6F1E4" opacity="0.82">
+    <text x="58" y="66">QISHENG ORIGINAL</text>
+    <text x="1142" y="66" text-anchor="end">VOL. 02 / 2026</text>
+  </g>
+  <line x1="58" y1="88" x2="1142" y2="88" stroke="#F6F1E4" stroke-opacity="0.3"/>
+  <g fill="#F6F1E4">
+    <text x="58" y="645" font-family="'Songti SC','Noto Serif SC','SimSun',serif" font-weight="700" font-size="88" letter-spacing="3">潮汐与灯塔</text>
+    <text x="60" y="696" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="21" letter-spacing="3.2" opacity="0.86">TIDE &amp; LIGHTHOUSE</text>
+    <line x1="60" y1="723" x2="1142" y2="723" stroke="#F6F1E4" stroke-opacity="0.26"/>
+    <text x="60" y="758" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="17" letter-spacing="2" opacity="0.78">南岸声音社 · 原创声景样带</text>
+    <text x="1142" y="758" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="3" opacity="0.74">QS-0002 / STEREO</text>
+  </g>
+  <circle cx="1092" cy="116" r="6" fill="#F1D9A9"/>
+</svg>

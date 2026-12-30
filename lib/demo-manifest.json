@@ -1,0 +1,133 @@
+{
+  "generatedAt": "2026-12-30T13:36:32.624Z",
+  "tracks": [
+    {
+      "workId": "QS-0001",
+      "index": 1,
+      "file": "rain-night-01.mp3",
+      "title": "站台候车",
+      "durationSeconds": 28,
+      "sizeBytes": 280440
+    },
+    {
+      "workId": "QS-0001",
+      "index": 2,
+      "file": "rain-night-02.mp3",
+      "title": "车窗上的雨",
+      "durationSeconds": 32,
+      "sizeBytes": 320400
+    },
+    {
+      "workId": "QS-0002",
+      "index": 1,
+      "file": "tide-light-01.mp3",
+      "title": "潮水漫过礁石",
+      "durationSeconds": 30,
+      "sizeBytes": 300600
+    },
+    {
+      "workId": "QS-0002",
+      "index": 2,
+      "file": "tide-light-02.mp3",
+      "title": "远处的灯塔",
+      "durationSeconds": 28,
+      "sizeBytes": 280440
+    },
+    {
+      "workId": "QS-0003",
+      "index": 1,
+      "file": "sea-bookshop-01.mp3",
+      "title": "推门时风铃响",
+      "durationSeconds": 25,
+      "sizeBytes": 250560
+    },
+    {
+      "workId": "QS-0003",
+      "index": 2,
+      "file": "sea-bookshop-02.mp3",
+      "title": "翻书与暖风",
+      "durationSeconds": 32,
+      "sizeBytes": 320400
+    },
+    {
+      "workId": "QS-0004",
+      "index": 1,
+      "file": "winter-hearth-01.mp3",
+      "title": "木柴轻响",
+      "durationSeconds": 30,
+      "sizeBytes": 300600
+    },
+    {
+      "workId": "QS-0004",
+      "index": 2,
+      "file": "winter-hearth-02.mp3",
+      "title": "雪落窗外",
+      "durationSeconds": 32,
+      "sizeBytes": 320400
+    },
+    {
+      "workId": "QS-0005",
+      "index": 1,
+      "file": "morning-bakery-01.mp3",
+      "title": "第一炉面包",
+      "durationSeconds": 28,
+      "sizeBytes": 280440
+    },
+    {
+      "workId": "QS-0005",
+      "index": 2,
+      "file": "morning-bakery-02.mp3",
+      "title": "街角渐渐醒来",
+      "durationSeconds": 30,
+      "sizeBytes": 300600
+    },
+    {
+      "workId": "QS-0006",
+      "index": 1,
+      "file": "mountain-station-01.mp3",
+      "title": "雾里的站台",
+      "durationSeconds": 30,
+      "sizeBytes": 300600
+    },
+    {
+      "workId": "QS-0006",
+      "index": 2,
+      "file": "mountain-station-02.mp3",
+      "title": "穿谷而过的风",
+      "durationSeconds": 32,
+      "sizeBytes": 320400
+    },
+    {
+      "workId": "QS-0007",
+      "index": 1,
+      "file": "library-afternoon-01.mp3",
+      "title": "铅笔与书页",
+      "durationSeconds": 28,
+      "sizeBytes": 280440
+    },
+    {
+      "workId": "QS-0007",
+      "index": 2,
+      "file": "library-afternoon-02.mp3",
+      "title": "靠窗的座位",
+      "durationSeconds": 32,
+      "sizeBytes": 320400
+    },
+    {
+      "workId": "QS-0008",
+      "index": 1,
+      "file": "late-store-01.mp3",
+      "title": "自动门叮咚",
+      "durationSeconds": 26,
+      "sizeBytes": 260640
+    },
+    {
+      "workId": "QS-0008",
+      "index": 2,
+      "file": "late-store-02.mp3",
+      "title": "冰柜的低鸣",
+      "durationSeconds": 30,
+      "sizeBytes": 300600
+    }
+  ]
+}

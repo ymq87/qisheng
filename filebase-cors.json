@@ -1,0 +1,14 @@
+{
+  "CORSRules": [
+    {
+      "AllowedMethods": ["PUT", "GET", "HEAD"],
+      "AllowedOrigins": [
+        "https://YOUR-SERVICE.onrender.com",
+        "http://localhost:3000"
+      ],
+      "AllowedHeaders": ["*"],
+      "ExposeHeaders": ["ETag"],
+      "MaxAgeSeconds": 3000
+    }
+  ]
+}
